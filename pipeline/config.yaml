@@ -6,5 +6,7 @@ gateways:
 
 default_gateway: local
 
+cache_dir: "{{ env_var('RECIPE_SQLMESH_CACHE') }}"
+
 model_defaults:
   dialect: duckdb

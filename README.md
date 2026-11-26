@@ -7,6 +7,7 @@ Your SQLMesh project does not change: QoD serves what SQLMesh promoted.
 ## Prerequisites
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- qod 0.15.1 or later: `./run.sh` runs it with `uvx qod@latest` and checks the version before doing anything
 - macOS or Linux (on Windows, use WSL2)
 - Ports 20900, 20901, 31338, 9494 and 25432 free on your machine
 
@@ -44,7 +45,7 @@ followed by connection strings for your own tools.
 3. `query.py` connected over Arrow Flight SQL, as any client would, ran the top 5 query and checked the result against `expected/`.
 4. The gateway is still running, so you can connect to it.
 
-The tables did not move or change format: QoD serves the DuckDB file SQLMesh wrote, where it is. Clients query the `main` views, so they always see the version SQLMesh promoted; a new `sqlmesh plan` switches what they see without touching QoD.
+The tables did not move or change format: QoD serves the DuckDB file SQLMesh wrote, where it is. Clients query the `main` views, so they see the version SQLMesh promoted. The gateway holds the file open for writing, so stop it (`./run.sh stop`) before running `sqlmesh plan` again; `./run.sh` does that for you.
 
 ## Connect your own tool
 
