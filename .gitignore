@@ -1,0 +1,6 @@
+out/
+.venv/
+__pycache__/
+.pytest_cache/
+pipeline/.cache/
+pipeline/logs/
